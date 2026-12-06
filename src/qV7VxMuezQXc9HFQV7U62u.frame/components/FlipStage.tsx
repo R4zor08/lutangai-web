@@ -121,14 +121,20 @@ export function FlipStage({ className = '' }: { className?: string }) {
 
       {/* the control sits on the steel under the floor, so it never covers a hazard */}
       {g.ready && (
-        <div className="absolute z-10 -translate-x-1/2" style={{ left: Math.min(Math.max(g.cx, 96), g.w - 96), top: g.floor + Math.min(48, (g.h - g.floor) * 0.3) }}>
+        <div
+          className="absolute z-10 -translate-x-1/2"
+          style={{
+            left: Math.min(Math.max(g.cx, Math.min(88, g.w / 2)), Math.max(g.w - Math.min(88, g.w / 2), Math.min(88, g.w / 2))),
+            top: Math.min(g.floor + Math.min(48, Math.max(8, (g.h - g.floor) * 0.3)), g.h - 56),
+          }}
+        >
           <button
             type="button"
             onClick={flip}
             className="group outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            <span className="font-display flex h-12 items-center gap-2 rounded-[3px] border-2 border-accent bg-night/90 px-4 text-lg font-bold tracking-wide whitespace-nowrap text-text uppercase transition-[transform,background-color] duration-100 ease-out group-hover:bg-night group-active:scale-[0.95]">
-              <ArrowDownUp className="h-5 w-5 text-accent" aria-hidden />
+            <span className="font-display flex h-10 items-center gap-1.5 rounded-[3px] border-2 border-accent bg-night/90 px-3 text-sm font-bold tracking-wide whitespace-nowrap text-text uppercase transition-[transform,background-color] duration-100 ease-out group-hover:bg-night group-active:scale-[0.95] sm:h-12 sm:gap-2 sm:px-4 sm:text-lg">
+              <ArrowDownUp className="h-4 w-4 text-accent sm:h-5 sm:w-5" aria-hidden />
               Flip gravity
             </span>
           </button>

@@ -6,9 +6,9 @@ export function Wordmark({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
   return (
     <div className="inline-flex select-none flex-col items-start" aria-label="LUTANGAI" role="img">
       <div className="flex items-center gap-2 sm:gap-3">
-        <RunnerMark className={lg ? 'h-10 w-10 sm:h-12 sm:w-12' : 'h-6 w-6'} />
+        <RunnerMark className={lg ? 'h-10 w-10 sm:h-12 sm:w-12' : 'h-5 w-5 sm:h-6 sm:w-6'} />
         <span
-          className={`font-display leading-[0.85] font-black italic tracking-tight ${lg ? 'text-[44px] sm:text-[56px]' : 'text-2xl'}`}
+          className={`font-display leading-[0.85] font-black italic tracking-tight ${lg ? 'text-[44px] sm:text-[56px]' : 'text-[20px] sm:text-2xl'}`}
           style={{ textShadow: lg ? '3px 3px 0 #11151B, 5px 5px 0 #0b0e12' : '2px 2px 0 #11151B', WebkitTextStroke: '1.5px #11151B' }}
         >
           <span className="text-text">LUTANG</span>

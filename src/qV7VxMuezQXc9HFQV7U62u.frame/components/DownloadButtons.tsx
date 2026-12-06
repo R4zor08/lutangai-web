@@ -8,7 +8,7 @@ import type { Release, Releases } from '../../shared/lutangai/releases'
  */
 export function DownloadButtons({ releases }: { releases: Releases }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
+    <div className="flex w-full flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-start lg:flex-col xl:flex-row">
       <PlatformButton release={releases.android} tone="gold" />
       <PlatformButton release={releases.windows} tone="dark" />
     </div>
@@ -19,7 +19,7 @@ function PlatformButton({ release, tone }: { release: Release; tone: 'gold' | 'd
   const Icon = release.platform === 'android' ? AndroidIcon : WindowsIcon
   // only what the release data actually says: no version is shown unless one is configured
   const meta = [release.version && `v${release.version}`, release.size].filter(Boolean).join(' · ')
-  const shape = 'font-display flex h-14 w-full items-center justify-center gap-3 rounded-[3px] px-6 text-[19px] font-bold tracking-wide whitespace-nowrap uppercase sm:w-auto sm:min-w-[230px]'
+  const shape = 'font-display flex h-12 w-full items-center justify-center gap-2.5 rounded-[3px] px-4 text-[16px] font-bold tracking-wide whitespace-nowrap uppercase sm:h-14 sm:gap-3 sm:px-5 sm:text-[18px] min-[480px]:w-auto min-[480px]:min-w-[200px] xl:min-w-[230px] xl:text-[19px]'
 
   if (!release.url) {
     return (

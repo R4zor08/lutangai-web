@@ -19,16 +19,16 @@ export function GameplaySection() {
   const onUse = useCallback((m: Move) => setUsed((u) => (u.includes(m) ? u : [...u, m])), [])
 
   return (
-    <section id="gameplay" aria-labelledby="gameplay-title" className="scroll-mt-14 py-14 outline-none lg:py-20">
+    <section id="gameplay" aria-labelledby="gameplay-title" className="scroll-mt-14 py-12 outline-none sm:py-14 lg:py-20">
       <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         {/* heading and the input switch */}
         <div className="min-w-0">
-          <h2 id="gameplay-title" className="font-display text-[40px] leading-[0.95] font-bold sm:text-5xl lg:text-[56px]">
+          <h2 id="gameplay-title" className="font-display text-[clamp(2rem,7vw,3.5rem)] leading-[0.95] font-bold">
             Try the controls
           </h2>
-          <p className="mt-3 max-w-[38ch] text-muted">Three moves win every race. Run one short stretch of First Run to feel them.</p>
+          <p className="mt-3 max-w-[38ch] text-sm text-muted sm:text-base">Three moves win every race. Run one short stretch of First Run to feel them.</p>
 
-          <div role="radiogroup" aria-label="Show controls for" className="mt-6 inline-flex rounded-[3px] border border-line bg-ink p-1">
+          <div role="radiogroup" aria-label="Show controls for" className="mt-5 flex w-full max-w-sm rounded-[3px] border border-line bg-ink p-1 sm:mt-6 sm:inline-flex sm:w-auto sm:max-w-none">
             {MODES_OF_INPUT.map((m) => {
               const on = mode === m.id
               return (
@@ -45,7 +45,7 @@ export function GameplaySection() {
                     }
                   }}
                   tabIndex={on ? 0 : -1}
-                  className={`font-display flex h-10 items-center gap-2 rounded-[2px] px-4 text-base font-bold tracking-wide whitespace-nowrap uppercase outline-none transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`font-display flex h-10 flex-1 items-center justify-center gap-2 rounded-[2px] px-3 text-sm font-bold tracking-wide whitespace-nowrap uppercase outline-none transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:flex-none sm:px-4 sm:text-base ${
                     on ? 'bg-accent text-ink' : 'text-muted hover:text-text'
                   }`}
                 >
@@ -68,12 +68,12 @@ export function GameplaySection() {
             {MOVES.map((m) => {
               const done = used.includes(m.id)
               return (
-                <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 py-4">
-                  <span className={`font-display flex items-center gap-2 text-3xl leading-none font-black uppercase italic transition-colors duration-200 ease-out ${done ? 'text-accent' : 'text-text'}`}>
+                <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 py-3.5 sm:gap-x-4 sm:py-4">
+                  <span className={`font-display flex items-center gap-2 text-2xl leading-none font-black uppercase italic transition-colors duration-200 ease-out sm:text-3xl ${done ? 'text-accent' : 'text-text'}`}>
                     {m.name}
                     {done && <Check className="h-5 w-5 not-italic" strokeWidth={3} aria-label="tried" />}
                   </span>
-                  <kbd className="font-display inline-flex h-8 min-w-8 items-center justify-center rounded-[3px] border border-b-[3px] border-[#5a6575] bg-surface px-2.5 text-base font-bold tracking-wide whitespace-nowrap text-text uppercase">
+                  <kbd className="font-display inline-flex h-8 min-w-8 items-center justify-center rounded-[3px] border border-b-[3px] border-[#5a6575] bg-surface px-2 text-sm font-bold tracking-wide whitespace-nowrap text-text uppercase sm:px-2.5 sm:text-base">
                     {mode === 'mobile' ? m.touchLabel : m.key}
                   </kbd>
                   <span className="col-span-2 text-sm leading-snug text-[#c9d3df]">{mode === 'mobile' ? m.touch : m.keyLine}</span>

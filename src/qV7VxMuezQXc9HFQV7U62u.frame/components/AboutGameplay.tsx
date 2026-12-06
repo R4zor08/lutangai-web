@@ -7,7 +7,7 @@ import { GameplaySection } from './GameplaySection'
 export function AboutGameplay() {
   return (
     <div className="bg-bg2">
-      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <AboutSection />
         <GameplaySection />
       </div>

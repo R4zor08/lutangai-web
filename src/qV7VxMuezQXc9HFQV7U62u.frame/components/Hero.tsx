@@ -10,11 +10,11 @@ import { FlipStage } from './FlipStage'
  */
 export function Hero({ releases }: { releases: Releases }) {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative isolate flex scroll-mt-14 flex-col bg-night outline-none lg:block lg:h-[820px]">
-      <FlipStage className="relative order-2 h-[440px] sm:h-[520px] lg:absolute lg:inset-0 lg:h-auto" />
+    <section id="home" aria-labelledby="hero-title" className="relative isolate flex scroll-mt-14 flex-col bg-night outline-none lg:block lg:h-[min(820px,100svh)]">
+      <FlipStage className="relative order-2 h-[min(440px,58vw)] min-h-[280px] sm:h-[520px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0" />
 
-      <div className="relative z-20 order-1 px-5 pt-10 pb-8 sm:px-8 sm:pt-14 lg:absolute lg:top-0 lg:left-0 lg:w-[54%] lg:max-w-[720px] lg:pt-24 lg:pb-0 lg:pl-12 xl:pl-16">
-        <h1 id="hero-title" className="font-display text-[48px] leading-[0.86] font-black tracking-[-0.01em] uppercase italic min-[400px]:text-[56px] sm:text-[84px] lg:text-[88px] xl:text-[112px]">
+      <div className="relative z-20 order-1 px-4 pt-8 pb-6 sm:px-8 sm:pt-14 lg:absolute lg:top-0 lg:left-0 lg:w-[min(54%,720px)] lg:pt-24 lg:pb-0 lg:pl-12 xl:pl-16">
+        <h1 id="hero-title" className="font-display text-[clamp(2.5rem,11vw,7rem)] leading-[0.86] font-black tracking-[-0.01em] uppercase italic">
           <span className="block whitespace-nowrap">Flip. Run.</span>
           <span className="block whitespace-nowrap">
             Survive. <span className="text-accent">Win.</span>

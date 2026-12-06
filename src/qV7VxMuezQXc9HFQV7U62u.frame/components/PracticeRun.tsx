@@ -318,13 +318,13 @@ function ActionButton({
         onPress()
       }}
       aria-label={keyHint ? `${label} (${keyHint})` : label}
-      className={`font-display relative flex h-12 min-w-12 touch-manipulation items-center justify-center gap-1.5 overflow-hidden rounded-[3px] border-2 px-3 text-base font-bold tracking-wide whitespace-nowrap uppercase outline-none transition-[transform,background-color,border-color,color] duration-100 ease-out active:scale-[0.94] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-14 sm:px-4 sm:text-lg ${
+      className={`font-display relative flex h-11 min-w-11 touch-manipulation items-center justify-center gap-1 overflow-hidden rounded-[3px] border-2 px-2.5 text-sm font-bold tracking-wide whitespace-nowrap uppercase outline-none transition-[transform,background-color,border-color,color] duration-100 ease-out active:scale-[0.94] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-14 sm:gap-1.5 sm:px-4 sm:text-lg ${
         lit ? 'border-accent bg-accent text-ink' : 'border-[#5a6575] bg-night/90 text-text'
       }`}
     >
       <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-      {label}
-      {keyHint && <span className={`text-sm ${lit ? 'text-ink/70' : 'text-muted'}`}>{keyHint}</span>}
+      <span className="hidden min-[380px]:inline">{label}</span>
+      {keyHint && <span className={`hidden text-sm sm:inline ${lit ? 'text-ink/70' : 'text-muted'}`}>{keyHint}</span>}
       {/* the meter */}
       {!lit && <span aria-hidden className="absolute bottom-0 left-0 h-1 bg-accent" style={{ width: `${fill * 100}%` }} />}
     </button>

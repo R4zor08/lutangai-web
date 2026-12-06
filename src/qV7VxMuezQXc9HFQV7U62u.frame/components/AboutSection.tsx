@@ -14,11 +14,11 @@ export function AboutSection() {
   const ember = getRunner('ember')
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-14 border-b border-line py-14 outline-none lg:py-24">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-14 border-b border-line py-12 outline-none sm:py-14 lg:py-24">
       <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center">
         <h2
           id="about-title"
-          className="font-display max-w-[14ch] text-[44px] leading-[0.95] font-bold text-balance sm:text-6xl lg:self-end lg:text-[64px] xl:text-[76px]"
+          className="font-display max-w-[14ch] text-[clamp(2.25rem,8vw,4.75rem)] leading-[0.95] font-bold text-balance lg:self-end"
         >
           The <span className="text-accent">ceiling</span> is your{' '}
           <span className="whitespace-nowrap">second track.</span>
@@ -75,10 +75,10 @@ export function AboutSection() {
         </figure>
 
         <div className="max-w-[44ch] lg:self-start">
-          <p className="text-lg leading-relaxed text-[#c9d3df]">
+          <p className="text-base leading-relaxed text-[#c9d3df] sm:text-lg">
             LUTANGAI is a 2D arcade racer. When spikes block the floor, flip to the ceiling and keep racing.
           </p>
-          <p className="font-display mt-5 text-xl font-bold tracking-wide text-muted uppercase">
+          <p className="font-display mt-4 text-lg font-bold tracking-wide text-muted uppercase sm:mt-5 sm:text-xl">
             <span className="text-text">{RUNNERS.length}</span> runners <span aria-hidden>·</span>{' '}
             <span className="text-text">{TRACKS.length}</span> maps
           </p>

@@ -34,13 +34,13 @@ export function NavBar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-night/92 backdrop-blur-md">
-      <nav aria-label="Main" className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-10">
-        <a href="#home" onClick={go('home')} className="shrink-0 rounded-[2px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-night/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <nav aria-label="Main" className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-10">
+        <a href="#home" onClick={go('home')} className="min-w-0 shrink rounded-[2px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
           <Wordmark size="sm" />
         </a>
 
-        <ul className="mx-auto hidden items-center gap-1 lg:flex">
+        <ul className="mx-auto hidden items-center gap-0.5 xl:flex">
           {SECTIONS.map((s) => {
             const on = active === s.id
             return (
@@ -49,14 +49,14 @@ export function NavBar() {
                   href={`#${s.id}`}
                   onClick={go(s.id)}
                   aria-current={on ? 'location' : undefined}
-                  className={`font-display relative flex h-14 items-center px-3.5 text-[17px] font-bold tracking-wide uppercase outline-none transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:-outline-offset-8 focus-visible:outline-accent ${
+                  className={`font-display relative flex h-14 items-center px-3 text-[17px] font-bold tracking-wide uppercase outline-none transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:-outline-offset-8 focus-visible:outline-accent xl:px-3.5 ${
                     on ? 'text-text' : 'text-muted hover:text-text'
                   }`}
                 >
                   {s.label}
                   <span
                     aria-hidden
-                    className={`absolute inset-x-3.5 bottom-0 h-[3px] origin-left bg-accent transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                    className={`absolute inset-x-3 bottom-0 h-[3px] origin-left bg-accent transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] xl:inset-x-3.5 ${
                       on ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
                     }`}
                   />
@@ -66,24 +66,25 @@ export function NavBar() {
           })}
         </ul>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 xl:ml-0">
           <a
             href="#download"
             onClick={go('download')}
-            className="font-display clip-angle-sm flex h-9 items-center bg-accent px-3 text-[15px] font-bold sm:px-4 sm:text-base tracking-wide whitespace-nowrap text-ink uppercase outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-[#ffd655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97]"
+            className="font-display clip-angle-sm flex h-9 items-center bg-accent px-2.5 text-[14px] font-bold tracking-wide whitespace-nowrap text-ink uppercase outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-[#ffd655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.97] sm:px-4 sm:text-base"
           >
             Download
           </a>
           <button
             ref={menuButton}
             type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
-            className="font-display flex h-9 items-center gap-1.5 rounded-[3px] border border-white/20 px-2.5 text-[15px] font-bold sm:px-3 sm:text-base tracking-wide text-text uppercase outline-none focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
+            className="font-display flex h-9 w-9 items-center justify-center rounded-[3px] border border-white/20 text-text uppercase outline-none focus-visible:outline-2 focus-visible:outline-accent sm:w-auto sm:gap-1.5 sm:px-3 sm:text-base xl:hidden"
           >
             {open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
-            Menu
+            <span className="hidden sm:inline">Menu</span>
           </button>
         </div>
       </nav>
@@ -96,7 +97,7 @@ export function NavBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute inset-x-0 top-full border-b border-white/10 bg-night px-4 pb-3 sm:px-6 lg:hidden"
+            className="absolute inset-x-0 top-full border-b border-white/10 bg-night px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 xl:hidden"
           >
             {SECTIONS.map((s) => {
               const on = active === s.id
